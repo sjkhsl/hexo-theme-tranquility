@@ -31,11 +31,13 @@
     {% else %}
     <meta name="description" content="{{ config.description }}"/>
     {% endif %}
-    <link rel="canonical" href="{{ config.url }}{{ page.path }}"/>
+    {% set canonicalPath = ('/' + page.path.replace('index.html', '')).replace('//', '/') %}
+    {% if not canonicalPath.endsWith('/') %}{% set canonicalPath = canonicalPath + '/' %}{% endif %}
+    <link rel="canonical" href="{{ config.url }}{{ canonicalPath }}"/>
     <meta property="og:type" content="{% if is_post() %}article{% else %}website{% endif %}"/>
     <meta property="og:title" content="{{ page.title or config.title }}"/>
     <meta property="og:description" content="{{ page.description or config.description }}"/>
-    <meta property="og:url" content="{{ config.url }}{{ page.path }}"/>
+    <meta property="og:url" content="{{ config.url }}{{ canonicalPath }}"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="keywords" content="{{ config.keywords }}"/>
     {% if theme.favicon.apple_touch_icon %}
