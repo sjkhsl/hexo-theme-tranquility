@@ -7,6 +7,24 @@
   <link rel="stylesheet"
         type="text/css"
         href='{{ url_for("/css/index.css") }}'/>
+
+  <style>
+    .wall.wall-index{height:calc(60vh - 70px)!important;min-height:400px!important}
+    .wall-main{margin-top:-6vh}
+    .home-posts{max-width:760px;margin:0 auto 64px;padding:0 24px;font-family:inherit}
+    .home-posts-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(0,0,0,.08);padding-bottom:12px;margin-bottom:8px}
+    .home-posts-head span{font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+    .home-posts-all{font-size:13px;opacity:.55;text-decoration:none}
+    .home-posts-list{list-style:none;margin:0;padding:0}
+    .home-post-item{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+    .home-post-title{font-size:17px;text-decoration:none;color:inherit;line-height:1.5}
+    .home-post-title:hover{opacity:.65}
+    .home-post-meta{font-size:13px;opacity:.45;white-space:nowrap}
+    @media (prefers-color-scheme:dark){
+      .home-posts-head{border-color:rgba(255,255,255,.12)}
+      .home-post-item{border-color:rgba(255,255,255,.08)}
+    }
+  </style>
 {% endblock link %}
 {% block body %}
   <div class="wall wall-index">
@@ -17,10 +35,7 @@
     </div>
     <div class="wall-bg">
       <div class="wall-bg-index">
-        <div class="hello-world">
-          <div>> Hello world</div>
-          <div class="cursor"></div>
-        </div>
+
         <div class="normal-eqt">
           <img alt="normal" width="300px" height="" src="{{ url_for("/images/normal.svg") }}"/>
         </div>
@@ -34,6 +49,23 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="home-posts">
+    <div class="home-posts-head">
+      <span>Latest posts</span>
+      <a class="home-posts-all" href="/archives/">All posts →</a>
+    </div>
+    <ul class="home-posts-list">
+      {% for post in site.posts.toArray() %}
+        {% if loop.index <= 6 %}
+        <li class="home-post-item">
+          <a class="home-post-title" href="{{ url_for(post.path) }}">{{ post.title }}</a>
+          <span class="home-post-meta">{{ date(post.date, 'YYYY-MM-DD') }}</span>
+        </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
   </div>
   <div class="about">
     <div class="about-photo"

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
+<html lang="en">
   <head>
     <meta charset="utf8"/>
     {% if theme.google_ad.enable %}
@@ -17,7 +17,17 @@
         {{ page.title }} | {{ config.title }}
       {% endif %}
     </title>
+    {% if page.description %}
+    <meta name="description" content="{{ page.description }}"/>
+    {% else %}
     <meta name="description" content="{{ config.description }}"/>
+    {% endif %}
+    <link rel="canonical" href="{{ config.url }}{{ page.path }}"/>
+    <meta property="og:type" content="{% if is_post() %}article{% else %}website{% endif %}"/>
+    <meta property="og:title" content="{{ page.title or config.title }}"/>
+    <meta property="og:description" content="{{ page.description or config.description }}"/>
+    <meta property="og:url" content="{{ config.url }}{{ page.path }}"/>
+    <meta name="twitter:card" content="summary_large_image"/>
     <meta name="keywords" content="{{ config.keywords }}"/>
     {% if theme.favicon.apple_touch_icon %}
       <link rel="apple-touch-icon"
@@ -64,6 +74,20 @@
       </script>
     {% endif %}
     {% block link %}{% endblock link %}
+  
+    <style>
+      /* ---- mobile safety net ---- */
+      @media screen and (max-width: 768px) {
+        .nav { max-width: 100%; box-sizing: border-box; }
+        .nav-menu { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        figure.highlight, .highlight { max-width: 100%; overflow-x: auto; }
+        figure.highlight table, .highlight table { width: auto !important; min-width: max-content; }
+        table { display: block; max-width: 100%; overflow-x: auto; }
+        #article-container img, .body img, .post img { max-width: 100%; height: auto; }
+        .post-content, .body { max-width: 100%; box-sizing: border-box; }
+        pre, code { word-break: normal; }
+      }
+    </style>
   </head>
   <body>
     {% if theme.algolia and theme.algolia.enable %}
