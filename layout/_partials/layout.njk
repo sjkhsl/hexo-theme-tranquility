@@ -20,10 +20,12 @@
         {{ config.home_title or config.title }}
       {% elif is_post() %}
         {{ page.title }} | {{ config.title }}
+      {% elif is_archive() %}
+        Archives | {{ config.title }}
       {% elif is_tag() %}
         {{ page.tag }} | {{ config.title }}
       {% else %}
-        {{ page.title }} | {{ config.title }}
+        {% if page.title %}{{ page.title }} | {{ config.title }}{% else %}{{ config.title }}{% endif %}
       {% endif %}
     </title>
     {% if page.description %}

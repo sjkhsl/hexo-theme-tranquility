@@ -428,8 +428,12 @@ html[data-theme="dark"] .theme-toggle:hover {
 }
 
 .about:not(:has(.about-photo)) .about-text-p {
-  text-align: center;
-  line-height: 2;
+  text-align: left;
+  line-height: 1.8;
+  max-width: 560px;
+  margin: 0 auto;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
 }
 
 /* ============================================================
@@ -560,4 +564,19 @@ article.post-content,
 .wall-subtitle {
   font-family: sourceSans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- about-text 可读性（原来字距过宽，长句被拆得零碎） ---------- */
+.about:not(:has(.about-photo)) .about-text {
+  max-width: 620px;
+}
+
+.about-text-p,
+.about-text-p p {
+  letter-spacing: 0.01em;
+  line-height: 1.8;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: left;
+  text-wrap: pretty;
 }
