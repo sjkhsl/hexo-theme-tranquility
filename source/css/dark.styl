@@ -414,3 +414,20 @@ html[data-theme="dark"] .theme-toggle:hover {
     min-width: 40px;
   }
 }
+
+/* ---------- about without photo (single column) ---------- */
+.about:not(:has(.about-photo)) {
+  justify-content: center;
+  gap: 0;
+}
+
+.about:not(:has(.about-photo)) .about-text {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about:not(:has(.about-photo)) .about-text-p {
+  text-align: center;
+  line-height: 2;
+}
