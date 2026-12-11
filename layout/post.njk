@@ -13,6 +13,14 @@
           <span class="post-date">{{ date(page.date) }}</span>
         </div>
       </div>
+      {% if page.hero %}
+        <div class="post-hero"><img src="{{ url_for(page.hero) }}" alt="{{ page.title }}"/></div>
+      {% elif theme.post_hero.enable %}
+        <div class="post-hero">
+          <img class="hero-light" src="{{ url_for('/images/homelab-hero-light.jpg') }}" alt="homelab topology"/>
+          <img class="hero-dark" src="{{ url_for('/images/homelab-hero-dark.jpg') }}" alt="homelab topology"/>
+        </div>
+      {% endif %}
       {% if page.toc %}
         <aside class="toc-outer">
           <div class="toc-title">目录</div>

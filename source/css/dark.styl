@@ -431,3 +431,122 @@ html[data-theme="dark"] .theme-toggle:hover {
   text-align: center;
   line-height: 2;
 }
+
+/* ============================================================
+   可读性修复：亮色次要文字、行号、行宽、行高、标题层级
+   （依据 content-psychology：WCAG 4.5:1 / 60-90 chars per line / lh 1.6-1.75）
+   ============================================================ */
+
+/* ① 亮色模式下"弱化"改用实色，不再用 opacity（opacity 会把对比度打到 2.1-2.55） */
+.home-posts-head span,
+.home-posts-all,
+.home-post-meta {
+  opacity: 1;
+  color: #6b7280;
+}
+
+.home-post-meta {
+  font-size: 13.5px;
+}
+
+/* ② 代码行号：亮色加深、暗色提亮到 4.5:1 附近 */
+figure.highlight .gutter pre,
+.highlight .gutter pre {
+  color: #5f6a78;
+}
+
+html[data-theme="dark"] figure.highlight .gutter pre,
+html[data-theme="dark"] .highlight .gutter pre {
+  color: #808a96;
+}
+
+/* ③ 行宽 900 → 800（英文约 75 字符/行），行高 2.0 → 1.75 */
+.body,
+article.post-content {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+article.post-content p,
+.post-content__body p,
+.body p {
+  line-height: 1.75;
+}
+
+/* ④ 标题层级：h1/文章标题 30 → 40px，与 27px 的 h2 拉开差距 */
+@media screen and (min-width: 1024px) {
+  .post-title {
+    font-size: 40px;
+    line-height: 1.25;
+  }
+}
+
+/* ⑤ 文章页 meta 信息同样用实色，避免亮色下发虚 */
+.post-info,
+.post-info a {
+  color: #6b7280;
+}
+
+html[data-theme="dark"] .post-info,
+html[data-theme="dark"] .post-info a {
+  color: #8b949e;
+}
+
+/* ---------- related posts ---------- */
+.related-posts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.related-posts-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  line-height: 1.6;
+}
+
+.related-posts-item:last-child {
+  border-bottom: 0;
+}
+
+.related-posts-item a {
+  text-decoration: none;
+  color: #143c74;
+}
+
+.related-posts-item a:hover {
+  text-decoration: underline;
+}
+
+html[data-theme="dark"] .related-posts-item {
+  border-bottom-color: #21262d;
+}
+
+html[data-theme="dark"] .related-posts-item a {
+  color: #58a6ff;
+}
+
+/* ---------- post hero illustration ---------- */
+.post-hero {
+  margin: 8px 0 34px;
+}
+
+.post-hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.post-hero .hero-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .post-hero .hero-light {
+  display: none;
+}
+
+html[data-theme="dark"] .post-hero .hero-dark {
+  display: block;
+}
