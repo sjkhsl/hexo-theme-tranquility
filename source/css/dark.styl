@@ -1,0 +1,416 @@
+/* ============================================================
+   Dark mode — GitHub Dark palette
+   Activated by <html data-theme="dark">
+   ============================================================ */
+
+:root {
+  --dk-bg: #0d1117;
+  --dk-bg-soft: #161b22;
+  --dk-bg-elev: #1c2128;
+  --dk-border: #30363d;
+  --dk-text: #c9d1d9;
+  --dk-text-dim: #8b949e;
+  --dk-link: #58a6ff;
+  --dk-link-hover: #79c0ff;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: var(--dk-bg);
+  color: var(--dk-text);
+}
+
+/* ---------- nav ---------- */
+html[data-theme="dark"] .head,
+html[data-theme="dark"] .nav,
+html[data-theme="dark"] .nav-right,
+html[data-theme="dark"] .nav-menu {
+  background-color: transparent;
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .nav-menu-item,
+html[data-theme="dark"] .nav-logo {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .nav-menu-item:hover {
+  color: var(--dk-link);
+}
+
+html[data-theme="dark"] .nav-logo img {
+  filter: invert(1) brightness(1.6) grayscale(1);
+  opacity: .9;
+}
+
+/* ---------- hero / wall ---------- */
+html[data-theme="dark"] .wall-bg::before {
+  background-color: rgba(13, 17, 23, 0.95);
+}
+
+html[data-theme="dark"] .wall-main:hover + .wall-bg::before {
+  background-color: rgba(13, 17, 23, 0.8);
+}
+
+html[data-theme="dark"] .wall-title,
+html[data-theme="dark"] .wall-subtitle,
+html[data-theme="dark"] .wall-description {
+  color: var(--dk-text);
+}
+
+/* ---------- typography ---------- */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] p,
+html[data-theme="dark"] li,
+html[data-theme="dark"] dt,
+html[data-theme="dark"] dd,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] b {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] a {
+  color: var(--dk-link);
+}
+
+html[data-theme="dark"] a:hover {
+  color: var(--dk-link-hover);
+}
+
+html[data-theme="dark"] mark,
+html[data-theme="dark"] .text-bold {
+  background: #f2cc60;
+  color: #0d1117;
+}
+
+html[data-theme="dark"] hr {
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] blockquote {
+  background: var(--dk-bg-soft);
+  border-left-color: #3d444d;
+  color: var(--dk-text-dim);
+}
+
+/* ---------- home post list ---------- */
+html[data-theme="dark"] .home-posts-head {
+  border-bottom-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .home-post-item {
+  border-bottom-color: #21262d;
+}
+
+html[data-theme="dark"] .home-post-title {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .home-post-meta,
+html[data-theme="dark"] .home-posts-head span,
+html[data-theme="dark"] .home-posts-all {
+  color: var(--dk-text-dim);
+}
+
+/* ---------- article body ---------- */
+html[data-theme="dark"] #article-container,
+html[data-theme="dark"] .body,
+html[data-theme="dark"] .post-content,
+html[data-theme="dark"] .article,
+html[data-theme="dark"] article {
+  background: transparent;
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .post-title,
+html[data-theme="dark"] .body-title {
+  color: var(--dk-text);
+}
+
+/* ---------- code ---------- */
+html[data-theme="dark"] code {
+  background: var(--dk-bg-soft);
+  color: #e6edf3;
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .hljs {
+  background: var(--dk-bg-soft);
+  color: #c9d1d9;
+}
+
+html[data-theme="dark"] .highlight,
+html[data-theme="dark"] figure.highlight {
+  background: var(--dk-bg-soft);
+  border: 1px solid var(--dk-border);
+  border-radius: 6px;
+}
+
+html[data-theme="dark"] .highlight figcaption {
+  background: #21262d;
+  color: var(--dk-text-dim);
+  border-bottom: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .highlight table,
+html[data-theme="dark"] .highlight tr,
+html[data-theme="dark"] .highlight td {
+  background: transparent;
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .highlight .gutter,
+html[data-theme="dark"] .highlight .line-numbers,
+html[data-theme="dark"] td.gutter {
+  background: #10151c;
+  color: #4b5563;
+  border-right: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .highlight td.code {
+  background: transparent;
+}
+
+/* hljs tokens (GitHub Dark) */
+html[data-theme="dark"] .hljs-doctag,
+html[data-theme="dark"] .hljs-keyword,
+html[data-theme="dark"] .hljs-meta .hljs-keyword,
+html[data-theme="dark"] .hljs-template-tag,
+html[data-theme="dark"] .hljs-template-variable,
+html[data-theme="dark"] .hljs-type,
+html[data-theme="dark"] .hljs-variable.language_ {
+  color: #ff7b72;
+}
+
+html[data-theme="dark"] .hljs-title,
+html[data-theme="dark"] .hljs-title.class_,
+html[data-theme="dark"] .hljs-title.function_ {
+  color: #d2a8ff;
+}
+
+html[data-theme="dark"] .hljs-attr,
+html[data-theme="dark"] .hljs-attribute,
+html[data-theme="dark"] .hljs-literal,
+html[data-theme="dark"] .hljs-meta,
+html[data-theme="dark"] .hljs-number,
+html[data-theme="dark"] .hljs-operator,
+html[data-theme="dark"] .hljs-selector-attr,
+html[data-theme="dark"] .hljs-selector-class,
+html[data-theme="dark"] .hljs-selector-id,
+html[data-theme="dark"] .hljs-variable {
+  color: #79c0ff;
+}
+
+html[data-theme="dark"] .hljs-string,
+html[data-theme="dark"] .hljs-regexp,
+html[data-theme="dark"] .hljs-meta .hljs-string {
+  color: #a5d6ff;
+}
+
+html[data-theme="dark"] .hljs-built_in,
+html[data-theme="dark"] .hljs-symbol {
+  color: #ffa657;
+}
+
+html[data-theme="dark"] .hljs-comment,
+html[data-theme="dark"] .hljs-code,
+html[data-theme="dark"] .hljs-formula {
+  color: #8b949e;
+}
+
+html[data-theme="dark"] .hljs-name,
+html[data-theme="dark"] .hljs-quote,
+html[data-theme="dark"] .hljs-selector-tag,
+html[data-theme="dark"] .hljs-selector-pseudo {
+  color: #7ee787;
+}
+
+html[data-theme="dark"] .hljs-subst,
+html[data-theme="dark"] .hljs-emphasis,
+html[data-theme="dark"] .hljs-strong {
+  color: var(--dk-text);
+}
+
+/* ---------- tables ---------- */
+html[data-theme="dark"] table th {
+  background: var(--dk-bg-elev);
+  color: var(--dk-text);
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] table td {
+  border-color: var(--dk-border);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] table tr:nth-child(odd) td {
+  background: var(--dk-bg-soft);
+}
+
+/* ---------- search ---------- */
+html[data-theme="dark"] .search-outer,
+html[data-theme="dark"] .DocSearch-Button {
+  background: var(--dk-bg-soft);
+  border: 1px solid var(--dk-border);
+  color: var(--dk-text-dim);
+}
+
+html[data-theme="dark"] .DocSearch-Button-Key {
+  background: var(--dk-bg-elev);
+  color: var(--dk-text-dim);
+  box-shadow: none;
+}
+
+/* ---------- footer ---------- */
+html[data-theme="dark"] .foot,
+html[data-theme="dark"] .foot-inner,
+html[data-theme="dark"] .copyright {
+  background: transparent;
+  color: var(--dk-text-dim);
+}
+
+html[data-theme="dark"] .foot-item__head,
+html[data-theme="dark"] .copyright a {
+  color: var(--dk-text-dim);
+}
+
+html[data-theme="dark"] .matts {
+  opacity: .35;
+}
+
+/* ---------- category / archive pages ---------- */
+html[data-theme="dark"] .category-list,
+html[data-theme="dark"] .archive-list,
+html[data-theme="dark"] .post-list {
+  background: transparent;
+}
+
+html[data-theme="dark"] .post-item,
+html[data-theme="dark"] .archive-post {
+  border-bottom-color: var(--dk-border);
+}
+
+/* ---------- scrollbar ---------- */
+html[data-theme="dark"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--dk-bg);
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 5px;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+/* ---------- toggle button ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 12px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  opacity: .55;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.theme-toggle:hover {
+  opacity: 1;
+  transform: rotate(12deg);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* ---------- hexo highlight blocks (pre / gutter) ---------- */
+html[data-theme="dark"] pre,
+html[data-theme="dark"] figure.highlight pre,
+html[data-theme="dark"] figure.highlight .code pre {
+  background-color: var(--dk-bg-soft);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] figure.highlight .gutter pre,
+html[data-theme="dark"] .gutter pre {
+  background-color: #10151c;
+  color: #4b5563;
+}
+
+html[data-theme="dark"] figure.highlight .line,
+html[data-theme="dark"] figure.highlight span {
+  color: inherit;
+}
+
+/* hexo highlight token colors (light theme defaults are unreadable on dark) */
+html[data-theme="dark"] figure.highlight .comment { color: #8b949e; font-style: italic; }
+html[data-theme="dark"] figure.highlight .keyword,
+html[data-theme="dark"] figure.highlight .selector-tag,
+html[data-theme="dark"] figure.highlight .doctag { color: #ff7b72; }
+html[data-theme="dark"] figure.highlight .string,
+html[data-theme="dark"] figure.highlight .meta-string { color: #a5d6ff; }
+html[data-theme="dark"] figure.highlight .number,
+html[data-theme="dark"] figure.highlight .literal { color: #79c0ff; }
+html[data-theme="dark"] figure.highlight .attribute,
+html[data-theme="dark"] figure.highlight .attr,
+html[data-theme="dark"] figure.highlight .property { color: #79c0ff; }
+html[data-theme="dark"] figure.highlight .built_in,
+html[data-theme="dark"] figure.highlight .symbol { color: #ffa657; }
+html[data-theme="dark"] figure.highlight .variable { color: #ffa657; }
+html[data-theme="dark"] figure.highlight .section,
+html[data-theme="dark"] figure.highlight .title,
+html[data-theme="dark"] figure.highlight .name { color: #d2a8ff; }
+html[data-theme="dark"] figure.highlight .tag { color: #7ee787; }
+html[data-theme="dark"] figure.highlight .meta { color: #8b949e; }
+
+html[data-theme="dark"] .theme-toggle {
+  opacity: .75;
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+  opacity: 1;
+}
+
+@media screen and (max-width: 768px) {
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+}

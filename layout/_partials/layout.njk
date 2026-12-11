@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
     <meta charset="utf8"/>
     {% if theme.google_ad.enable %}
       <meta name="google-adsense-account" content="{{ theme.google_ad.meta_tag }}"/>
@@ -85,9 +94,15 @@
         table { display: block; max-width: 100%; overflow-x: auto; }
         #article-container img, .body img, .post img { max-width: 100%; height: auto; }
         .post-content, .body { max-width: 100%; box-sizing: border-box; }
+        .theme-toggle { width: 40px; height: 40px; }
+        .wall-title { font-size: 48px; }
+        .wall-subtitle { font-size: 26px; padding: 0 16px; }
+        .wall-description { font-size: 15px; letter-spacing: .12em; padding: 0 16px; }
+
         pre, code { word-break: normal; }
       }
     </style>
+    <link rel="stylesheet" href="{{ url_for('/css/dark.css') }}"/>
   </head>
   <body>
     {% if theme.algolia and theme.algolia.enable %}
@@ -103,6 +118,10 @@
         </a>
         <input id="navBtn" type="checkbox"/>
         <div class="nav-right">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </button>
           {% if theme.algolia and theme.algolia.enable %}
             <div class="search-outer" id="algolia-search"></div>
           {% elif theme.search and theme.search.enable %}
@@ -152,6 +171,23 @@
         searchInitialize("{{url_for(theme.search.path)}}")
       </script>
     {% endif %}
+    <script>
+      (function () {
+        var btn = document.getElementById('themeToggle');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          var next = now === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+        // 系统主题变化时，仅在用户没有手动选择过的情况下跟随
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+          try { if (localStorage.getItem('theme')) return; } catch (err) {}
+          document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        });
+      })();
+    </script>
     <script src="{{url_for('js/copy-code.js')}}"></script>
     {% block script %}{% endblock script %}
   </body>
