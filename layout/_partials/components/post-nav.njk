@@ -1,3 +1,4 @@
+{% if page.prev or page.next %}
 <div class="post-nav">
   {% if page.prev %}
     <a class="post-nav-item-left" href="{{ url_for(page.prev.path) }}">
@@ -16,7 +17,7 @@
   {% else %}
     <div class="post-nav-item-left"></div>
   {% endif %}
-  <div class="vhr"></div>
+  {% if page.prev and page.next %}<div class="vhr"></div>{% endif %}
   {% if page.next %}
     <a class="post-nav-item-right" href="{{ url_for(page.next.path) }}">
       <div class="text-align">
@@ -36,3 +37,4 @@
     <div class="post-nav-item-right"></div>
   {% endif %}
 </div>
+{% endif %}

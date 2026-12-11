@@ -550,3 +550,14 @@ html[data-theme="dark"] .post-hero .hero-light {
 html[data-theme="dark"] .post-hero .hero-dark {
   display: block;
 }
+
+/* 正文字体：用随主题打包的 Source Sans（原来只声明没应用，body 落回 sans-serif） */
+body,
+.body,
+article.post-content,
+.nav,
+.home-post-title,
+.wall-subtitle {
+  font-family: sourceSans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}

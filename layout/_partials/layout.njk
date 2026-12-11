@@ -109,7 +109,7 @@
         pre, code { word-break: normal; }
       }
     </style>
-    <link rel="stylesheet" href="{{ url_for('/css/dark.css') }}"/>
+    <link rel="stylesheet" href="{{ url_for('/css/dark.css') }}?v={{ css_version() }}"/>
   </head>
   <body>
     {% if theme.algolia and theme.algolia.enable %}
@@ -135,6 +135,7 @@
             <div class="search-outer">{% include("./components/search-btn.njk") %}</div>
           {% endif %}
           <div class="nav-menu">
+            <a class="nav-menu-item" href="{{ url_for('/') }}">Home</a>
             {% if theme.subpage.enable %}
               {% for nav in theme.subpage.pages %}
                 <a class="nav-menu-item" href="{{ url_for(nav.path or nav.name) }}">{{ nav.title }}</a>
@@ -142,6 +143,7 @@
             {% else %}
               <a class="nav-menu-item" href='{{ url_for("/blog/") }}'>博客</a>
             {% endif %}
+            <a class="nav-menu-item" href="{{ url_for('/archives/') }}">Archives</a>
             {% if theme.cv.enable and theme.cv.showInNav %}
               <a class="nav-menu-item" href='{{ url_for("/cv/") }}'>简历</a>
             {% endif %}
@@ -192,6 +194,28 @@
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
           try { if (localStorage.getItem('theme')) return; } catch (err) {}
           document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        function syncHero() {
+          var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+          var boxes = document.querySelectorAll('[data-hero]');
+          for (var i = 0; i < boxes.length; i++) {
+            var l = boxes[i].querySelector('.hero-light');
+            var d = boxes[i].querySelector('.hero-dark');
+            if (l) l.style.display = dark ? 'none' : 'block';
+            if (d) d.style.display = dark ? 'block' : 'none';
+          }
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', syncHero);
+        } else {
+          syncHero();
+        }
+        new MutationObserver(syncHero).observe(document.documentElement, {
+          attributes: true, attributeFilter: ['data-theme']
         });
       })();
     </script>
